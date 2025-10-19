@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Serverless Notes App</title>
+</head>
+<body>
+    <h1>My Serverless Notes App</h1>
+    <button onclick="createNote()">Create Note</button>
+
+    <script>
+        async function createNote() {
+            const note = {NoteID: "1", Content: "Hello World"};
+            await fetch("https://i2bfozhh0b.execute-api.eu-west-2.amazonaws.com/dev/notes", {
+                method: "POST",
+                body: JSON.stringify(note)
+            });
+            alert("Note created!");
+        }
+    </script>
+</body>
+</html>
